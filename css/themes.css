@@ -1,0 +1,132 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   THEME SYSTEM — 9 Sophisticated Palettes + Matrix Rain variant
+   ════════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --font: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  --fsize: 13px;
+  --line-height: 1.6;
+  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 1. DRACULA PRO */
+[data-theme="dracula"] {
+  --bg: #1e1f29; --bg2: #282a36; --bg3: #383b50; --border: #44475a;
+  --text: #f8f8f2; --text-dim: #e2dff5; --text-muted: #b0b8d8;
+  --green: #50fa7b; --blue: #8be9fd; --yellow: #f1fa8c; --red: #ff5555;
+  --purple: #bd93f9; --orange: #ffb86c; --cyan: #8be9fd;
+  --accent: #bd93f9; --cursor: #bd93f9;
+  --glow: none; --swatch-a: #282a36; --swatch-b: #bd93f9;
+  --border-light: #6272a4; --dim-text: #6272a4;
+}
+
+/* 2. MATRIX REBORN */
+[data-theme="matrix"] {
+  --bg: #000000; --bg2: #0a0f0a; --bg3: #141b14; --border: #1a2e1a;
+  --text: #00ff41; --text-dim: #00ee3a; --text-muted: #00cc33;
+  --green: #00ff41; --blue: #00ffff; --yellow: #ccff00; --red: #ff3333;
+  --purple: #39ff14; --orange: #ffaa00; --cyan: #00ffff;
+  --accent: #00ff41; --cursor: #00ff41;
+  --glow: 0 0 10px rgba(0,255,65,0.9), 0 0 20px rgba(0,255,65,0.4);
+  --glow-text: 0 0 6px rgba(0,255,65,0.7);
+  --swatch-a: #000000; --swatch-b: #00ff41;
+  --border-light: #00cc33; --dim-text: #009933;
+}
+
+/* 3. TOKYO NIGHT */
+[data-theme="tokyo"] {
+  --bg: #0d0e17; --bg2: #1a1b26; --bg3: #24283b; --border: #2e3352;
+  --text: #c0caf5; --text-dim: #a9b1d6; --text-muted: #7982b0;
+  --green: #9ece6a; --blue: #7aa2f7; --yellow: #e0af68; --red: #f7768e;
+  --purple: #bb9af7; --orange: #ff9e64; --cyan: #7dcfff;
+  --accent: #7aa2f7; --cursor: #7aa2f7;
+  --glow: none; --swatch-a: #1a1b26; --swatch-b: #7aa2f7;
+  --border-light: #414868; --dim-text: #565f89;
+}
+
+/* 4. GRUVBOX DARK */
+[data-theme="gruvbox"] {
+  --bg: #1d2021; --bg2: #282828; --bg3: #3c3836; --border: #504945;
+  --text: #ebdbb2; --text-dim: #d5c4a1; --text-muted: #a89984;
+  --green: #b8bb26; --blue: #83a598; --yellow: #d79921; --red: #fb4934;
+  --purple: #d3869b; --orange: #fe8019; --cyan: #8ec07c;
+  --accent: #fabd2f; --cursor: #fabd2f;
+  --glow: none; --swatch-a: #282828; --swatch-b: #d79921;
+  --border-light: #7c6f64; --dim-text: #928374;
+}
+
+/* 5. NORD */
+[data-theme="nord"] {
+  --bg: #1f2430; --bg2: #2e3440; --bg3: #3b4252; --border: #434c5e;
+  --text: #eceff4; --text-dim: #d8dee9; --text-muted: #8899bb;
+  --green: #a3be8c; --blue: #81a1c1; --yellow: #ebcb8b; --red: #bf616a;
+  --purple: #b48ead; --orange: #d08770; --cyan: #8fbcbb;
+  --accent: #88c0d0; --cursor: #88c0d0;
+  --glow: none; --swatch-a: #2e3440; --swatch-b: #88c0d0;
+  --border-light: #616e88; --dim-text: #4c566a;
+}
+
+/* 6. CATPPUCCIN MOCHA */
+[data-theme="catppuccin"] {
+  --bg: #1e1e2e; --bg2: #313244; --bg3: #45475a; --border: #585b70;
+  --text: #cdd6f4; --text-dim: #bac2de; --text-muted: #a6adc8;
+  --green: #a6e3a1; --blue: #89b4fa; --yellow: #f9e2af; --red: #f38ba8;
+  --purple: #cba6f7; --orange: #fab387; --cyan: #89dceb;
+  --accent: #89b4fa; --cursor: #cba6f7;
+  --glow: none; --swatch-a: #313244; --swatch-b: #89b4fa;
+  --border-light: #6c7086; --dim-text: #7f849c;
+}
+
+/* 7. ONE DARK PRO */
+[data-theme="onedark"] {
+  --bg: #1e2127; --bg2: #282c34; --bg3: #323842; --border: #3e4452;
+  --text: #abb2bf; --text-dim: #c8cdd6; --text-muted: #828997;
+  --green: #98c379; --blue: #61afef; --yellow: #e5c07b; --red: #e06c75;
+  --purple: #c678dd; --orange: #d19a66; --cyan: #56b6c2;
+  --accent: #61afef; --cursor: #528bff;
+  --glow: none; --swatch-a: #282c34; --swatch-b: #61afef;
+  --border-light: #5c6370; --dim-text: #3e4452;
+}
+
+/* 8. MONOKAI PRO */
+[data-theme="monokai"] {
+  --bg: #1a1a1a; --bg2: #2d2d2d; --bg3: #3d3d3d; --border: #4d4d4d;
+  --text: #e8e8e8; --text-dim: #d0d0d0; --text-muted: #a8a8a8;
+  --green: #a6e22e; --blue: #66d9ef; --yellow: #e6db74; --red: #f92672;
+  --purple: #ae81ff; --orange: #fd971f; --cyan: #66d9ef;
+  --accent: #66d9ef; --cursor: #66d9ef;
+  --glow: none; --swatch-a: #2d2d2d; --swatch-b: #66d9ef;
+  --border-light: #555555; --dim-text: #666666;
+}
+
+/* 9. SOLARIZED DARK */
+[data-theme="solarized"] {
+  --bg: #002b36; --bg2: #073642; --bg3: #586e75; --border: #657b83;
+  --text: #839496; --text-dim: #93a1a1; --text-muted: #6c71c4;
+  --green: #859900; --blue: #268bd2; --yellow: #b58900; --red: #dc322f;
+  --purple: #6c71c4; --orange: #cb4b16; --cyan: #2aa198;
+  --accent: #268bd2; --cursor: #268bd2;
+  --glow: none; --swatch-a: #073642; --swatch-b: #268bd2;
+  --border-light: #586e75; --dim-text: #6c71c4;
+}
+
+/* 2b. MATRIX RAIN — same palette as matrix, rain variant */
+[data-theme="matrix-rain"] {
+  --bg: #000000; --bg2: #0a0f0a; --bg3: #141b14; --border: #1a2e1a;
+  --text: #00ff41; --text-dim: #00ee3a; --text-muted: #00cc33;
+  --green: #00ff41; --blue: #00ffff; --yellow: #ccff00; --red: #ff3333;
+  --purple: #39ff14; --orange: #ffaa00; --cyan: #00ffff;
+  --accent: #00ff41; --cursor: #00ff41;
+  --glow: 0 0 10px rgba(0,255,65,0.9), 0 0 20px rgba(0,255,65,0.4);
+  --glow-text: 0 0 6px rgba(0,255,65,0.7);
+  --swatch-a: #000000; --swatch-b: #00ff41;
+  --border-light: #00cc33; --dim-text: #009933;
+}
+
+/* Matrix Rain — transparent overlays so rain shows through */
+[data-theme="matrix-rain"] body { background: transparent; }
+[data-theme="matrix-rain"] .main { background: rgba(0,0,0,0.55); }
+[data-theme="matrix-rain"] .terminal { background: rgba(0,0,0,0.55); }
+[data-theme="matrix-rain"] .sidebar-panel { background: rgba(10,15,10,0.80); }
+[data-theme="matrix-rain"] .sidebar-header { background: rgba(20,27,20,0.90); }
+[data-theme="matrix-rain"] .input-bar { background: rgba(10,15,10,0.85); }

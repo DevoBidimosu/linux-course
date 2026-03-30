@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dracula">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux Basics for Hackers — Ch 1–17 Terminal Emulator</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- CSS Modules -->
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<!-- MATRIX RAIN CANVAS (only visible in matrix-rain theme) -->
+<canvas id="matrixRain" style="display:none; position:fixed; top:0; left:0; z-index:1;"></canvas>
+
+<div class="container" style="position:relative; z-index:2;">
+
+  <!-- ── RESIZABLE SIDEBAR ────────────────────────────────────────── -->
+  <div class="sidebar-panel" id="sidebarPanel">
+    <div class="sidebar-header" id="sidebarHeader">
+      <span class="sidebar-title">📋 Chapters 1–17</span>
+      <div class="sidebar-controls">
+        <button class="sidebar-btn" id="minimizeBtn" title="Minimize">−</button>
+        <button class="sidebar-btn" id="closeBtn"    title="Close">✕</button>
+      </div>
+    </div>
+
+    <div class="sidebar-content" id="sidebarContent">
+
+      <!-- VIEW TOGGLE -->
+      <div class="view-toggle">
+        <button class="view-btn active" data-view="summarized">Summarized</button>
+        <button class="view-btn"        data-view="detailed">Detailed</button>
+      </div>
+
+      <!-- SUMMARIZED VIEW -->
+      <div id="summarizedView">
+        <div class="sidebar-section">
+          <div class="section-title">📚 Exercises</div>
+          <div id="summaryExercises"></div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-title">⚡ Quick Reference</div>
+          <div class="quick-ref"><div class="quick-ref-title">Basic Commands</div><div>pwd · whoami · ls · cd · cat · touch · mkdir · cp · mv · rm</div></div>
+          <div class="quick-ref"><div class="quick-ref-title">Text Manipulation (Ch 2)</div><div>head · tail · nl · more · less · grep · sed</div></div>
+          <div class="quick-ref"><div class="quick-ref-title">Networking (Ch 3)</div><div>ifconfig · iwconfig · dhclient · dig</div></div>
+          <div class="quick-ref"><div class="quick-ref-title">Package Management (Ch 4)</div><div>apt-cache search · apt-get install/remove/purge · apt-get update/upgrade · git clone</div></div>
+          <div class="quick-ref"><div class="quick-ref-title">Permissions (Ch 5)</div><div>ls -l · chmod · chown · chgrp · umask · find -perm -4000</div></div>
+          <div class="quick-ref"><div class="quick-ref-title">Process Management (Ch 6)</div><div>ps · ps aux · top · nice · renice · kill · killall · fg · at</div></div>
+          <div class="quick-ref"><div class="quick-ref-title">Environment Variables (Ch 7)</div><div>env · set | more · set | grep · export · unset · echo $VAR · PS1 · PATH=$PATH:/dir</div></div>
+          <div class="quick-ref"><div class="quick-ref-title">Bash Scripting (Ch 8)</div><div>#! /bin/bash · chmod 755 · ./script · echo · read · $var · nmap -sT -p · -oG · grep open</div></div>
+          <div class="quick-ref"><div class="quick-ref-title">Compression &amp; Archiving (Ch 9)</div><div>tar -cvf · tar -tvf · tar -xvf · gzip · gunzip · bzip2 · bunzip2 · compress · uncompress · dd if= of=</div></div>
+          <div class="quick-ref"><div class="quick-ref-title">Filesystem &amp; Storage Devices (Ch 10)</div><div>ls -l /dev · fdisk -l · lsblk · mount · umount · cat /etc/fstab · df · fsck · fsck -p</div></div>
+          <div class="quick-ref"><div class="quick-ref-title">The Logging System (Ch 11)</div><div>locate rsyslog · cat /etc/rsyslog.conf · cat /etc/logrotate.conf · service rsyslog stop/start · shred · shred -f -n</div></div>
+          <div class="quick-ref"><div class="quick-ref-title">Using &amp; Abusing Services (Ch 12)</div><div>service apache2/ssh/mysql/postgresql start · mysql -u root -p · show databases; · msfconsole · msfdb init · db_connect · db_status</div></div>
+          <div class="quick-ref"><div class="quick-ref-title">Secure &amp; Anonymous (Ch 13)</div><div>traceroute · cat /etc/proxychains.conf · proxychains firefox/nmap · dynamic_chain · random_chain · service tor start · openvpn --config</div></div>
+          <div class="quick-ref"><div class="quick-ref-title">Wireless Networks (Ch 14)</div><div>iwlist wlan0 scan · nmcli dev wifi · nmcli dev wifi connect · airmon-ng start · airodump-ng · aireplay-ng --deauth · aircrack-ng -w · hciconfig · hcitool scan · sdptool browse · l2ping</div></div>
+          <div class="quick-ref"><div class="quick-ref-title">Kernel &amp; LKMs (Ch 15)</div><div>uname -a · cat /proc/version · sysctl -a | less · sysctl -w ip_forward=1 · sysctl -p · lsmod · modinfo · modprobe -a/-r · insmod · rmmod · dmesg | grep</div></div>
+          <div class="quick-ref"><div class="quick-ref-title">Job Scheduling (Ch 16)</div><div>cat /etc/crontab · crontab -e · crontab -l · crontab -r · leafpad /etc/crontab · update-rc.d defaults/remove · @yearly @monthly @weekly @daily @midnight @noon @reboot · rcconf</div></div>
+          <div class="quick-ref"><div class="quick-ref-title">Python Scripting (Ch 17)</div><div>pip3 install · pip3 show · wget · python setup.py install · ./script.py · import socket/ftplib/nmap · socket.socket() · s.connect() · s.recv() · s.bind() · s.listen() · try/except · for/while · if/else · input() · open() · strip()</div></div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-title">⌨️ Shortcuts</div>
+          <div class="shortcuts-grid">
+            <div class="shortcut"><span class="shortcut-key">Tab</span><span class="shortcut-desc">Autocomplete</span></div>
+            <div class="shortcut"><span class="shortcut-key">↑↓</span><span class="shortcut-desc">History</span></div>
+            <div class="shortcut"><span class="shortcut-key">Ctrl+L</span><span class="shortcut-desc">Clear</span></div>
+            <div class="shortcut"><span class="shortcut-key">Ctrl+C</span><span class="shortcut-desc">Cancel</span></div>
+            <div class="shortcut"><span class="shortcut-key">Ctrl+D</span><span class="shortcut-desc">Exit/Save</span></div>
+            <div class="shortcut"><span class="shortcut-key">Alt+T</span><span class="shortcut-desc">Theme</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DETAILED VIEW -->
+      <div id="detailedView" class="hidden">
+        <div class="sidebar-section">
+          <div class="section-title">📋 Exercises (Detailed)</div>
+          <div id="detailExercises"></div>
+          <div style="margin-top:12px;">
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill" style="width:0%"></div>
+            </div>
+            <div class="progress-text"><span id="progressText">0 / 135</span> completed</div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-title">📖 Complete Reference</div>
+          <div id="detailReference"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-resize-handle" id="resizeHandle"></div>
+  </div>
+
+  <!-- ── MAIN TERMINAL ────────────────────────────────────────────── -->
+  <div class="main">
+    <div class="terminal" id="output"></div>
+    <div class="input-bar">
+      <span class="prompt" id="ps">root@kali:~#</span>
+      <input type="text" id="ci" placeholder="Type commands here..." spellcheck="false">
+      <button class="toggle-sidebar-btn" id="toggleSidebarBtn" title="Toggle Sidebar">☰</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── THEME PICKER OVERLAY ────────────────────────────────────────── -->
+<div class="theme-picker-overlay" id="themePicker">
+  <div class="theme-picker">
+    <div class="theme-picker-title">🎨 Select Theme</div>
+    <div class="theme-grid" id="themeGrid"></div>
+    <div class="theme-picker-hint" id="themePickerHint">Press 1–9 to switch instantly · ESC to close · Alt+T to toggle</div>
+
+    <!-- Matrix sub-picker -->
+    <div class="matrix-sub-picker" id="matrixSubPicker">
+      <div class="matrix-sub-title">⬛ Matrix Theme</div>
+      <div class="matrix-sub-desc">Choose your Matrix experience</div>
+      <div class="matrix-sub-grid">
+        <button class="matrix-variant-btn" id="matrixCleanBtn">
+          <span class="matrix-variant-icon">🟩</span>
+          <span class="matrix-variant-name">Matrix 1</span>
+          <span class="matrix-variant-note">Rainless</span>
+        </button>
+        <button class="matrix-variant-btn" id="matrixRainBtn">
+          <span class="matrix-variant-icon">🌧️</span>
+          <span class="matrix-variant-name">Matrix 2</span>
+          <span class="matrix-variant-note">Digital rain effect</span>
+        </button>
+      </div>
+      <button class="matrix-back-btn" id="matrixBackBtn">← Back to themes</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     JAVASCRIPT MODULES — load order matters
+     ════════════════════════════════════════════════════════════════════ -->
+
+<!-- 1. Static data -->
+<script src="js/data.js"></script>
+
+<!-- 2. Mutable state -->
+<script src="js/state.js"></script>
+
+<!-- 3. DOM refs + output/filesystem helpers -->
+<script src="js/utils.js"></script>
+
+<!-- 4. Theme system + matrix rain -->
+<script src="js/theme.js"></script>
+
+<!-- 5. Sidebar UI -->
+<script src="js/sidebar.js"></script>
+
+<!-- 6. Commands — one file per chapter -->
+<script src="js/commands/ch1.js"></script>
+<script src="js/commands/ch2.js"></script>
+<script src="js/commands/ch3.js"></script>
+<script src="js/commands/ch4.js"></script>
+<script src="js/commands/ch5.js"></script>
+<script src="js/commands/ch6.js"></script>
+<script src="js/commands/ch7.js"></script>
+<script src="js/commands/ch8.js"></script>
+<script src="js/commands/ch9.js"></script>
+<script src="js/commands/ch10.js"></script>
+<script src="js/commands/ch11.js"></script>
+<script src="js/commands/ch12.js"></script>
+<script src="js/commands/ch13.js"></script>
+<script src="js/commands/ch14.js"></script>
+<script src="js/commands/ch15.js"></script>
+<script src="js/commands/ch16.js"></script>
+<script src="js/commands/ch17.js"></script>
+<script src="js/commands/challenges.js"></script>
+
+<!-- 7. Input processor + pipe/redir/tab-complete -->
+<script src="js/processor.js"></script>
+
+<!-- 8. Event listeners -->
+<script src="js/events.js"></script>
+
+<!-- 9. Bootstrap -->
+<script>
+(function init() {
+  const savedTheme = localStorage.getItem('terminal-theme') || 'dracula';
+  applyTheme(savedTheme);
+  initThemePicker();
+  renderSummaryExercises();
+  renderDetailedExercises();
+  renderDetailedReference();
+  cStart();
+  CI.focus();
+})();
+</script>
+
+</body>
+</html>
